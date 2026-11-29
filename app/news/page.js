@@ -441,7 +441,7 @@ export default function NewsPage() {
         </section>
       )}
 
-      <header className="hero">
+      <NotificationBar user={user} onOpenPost={setSearch} /><header className="hero">
         <h1>Campus Paws</h1>
         <p>Stray cats on campus: sightings, health updates and adoptions.</p>
         <div className="stats">
