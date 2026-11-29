@@ -79,6 +79,9 @@ export default function NotificationBar({ user, onOpenPost }) {
     });
   };
 
+  const who = (item) =>
+    item.author_role ? `${item.author_name} (${item.author_role})` : item.author_name;
+
   return (
     <section
       style={{
@@ -129,10 +132,10 @@ export default function NotificationBar({ user, onOpenPost }) {
           </span>
           <div>
             <strong style={{ color: "#7c2d12" }}>
-              {unread.length} new {unread.length === 1 ? "mention" : "mentions"} for you
+              {unread.length} new {unread.length === 1 ? "comment" : "comments"} from other users
             </strong>
             <div style={{ fontSize: "0.85rem", color: "#431407" }}>
-              {latest.author_name + " on " + latest.post_title + ": " + preview(latest.comment_text)}
+              {who(latest) + " on " + latest.post_title + ": " + preview(latest.comment_text)}
             </div>
           </div>
         </div>
@@ -171,7 +174,7 @@ export default function NotificationBar({ user, onOpenPost }) {
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
-                <strong style={{ color: "#9a3412" }}>{item.author_name}</strong>
+                <strong style={{ color: "#9a3412" }}>{who(item)}</strong>
                 <span style={{ opacity: 0.7 }}>{formatDate(item.created_at)}</span>
               </div>
               <div style={{ color: "#374151", margin: "2px 0 6px" }}>{item.comment_text}</div>
