@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import NewsCard from "@/app/components/NewsCard";
+import NewsCard from "@/app/components/NewsCard";import NotificationBar from "@/app/components/NotificationBar";
 import { can } from "@/lib/rbac";
 
 const CATEGORIES = ["sighting", "health", "adoption"];
